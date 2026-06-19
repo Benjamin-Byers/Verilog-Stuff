@@ -17,6 +17,7 @@ module top(
     double_dabble_32 dd32 (.clk(CLK100MHZ), .reset(reset), .read(rxd_ready), .binary_in({ {19{0}}, rxd }), .bcd_out(dd32_out));
     digit_display dd (.clk(CLK100MHZ), .reset(reset), .bcd_in(bcd_value), .anode(AN), .cathode(C));
     uart_rx rx (.clk(CLK100MHZ), .reset(reset), .rxd(UART_TXD_IN), .ready(rxd_ready), .value_out(rxd));
+    uart_tx tx (.clk(CLK100MHZ), .reset(reset), .send(rxd_ready), .value_in(rxd), .txd(UART_RXD_OUT));
     
     assign bcd_value = {>> 8 {dd32_out}};
     
