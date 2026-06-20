@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 
-module uart_tx(
+module uart_tx #(parameter BAUD_RATE = 9600)(
     input clk,
     input reset,
     input send,
@@ -11,7 +11,7 @@ module uart_tx(
     wire idle, start, write, next, stop;
     reg [7:0] value;
     
-    clock_divider #(.TARGET_FREQ_HZ(153600)) cd (.clk(clk), .reset(reset), .q(fsm_enable));
+    clock_divider #(.TARGET_FREQ_HZ(BAUD_RATE * 16)) cd (.clk(clk), .reset(reset), .q(fsm_enable));
     uart_tx_fsm fsm (.clk(clk), .reset(reset), .enable(fsm_enable), .send(send), .idle(idle), .start(start), .write(write), .next(next), .stop(stop));
     
     always @(posedge clk) begin
