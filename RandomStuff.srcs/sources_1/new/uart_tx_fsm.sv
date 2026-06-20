@@ -24,8 +24,7 @@ module uart_tx_fsm(
             tick_ctr <= 0;
         end
         else if (enable) begin
-            if (state == START) tick_ctr <= (tick_ctr == 7 ? 0 : tick_ctr + 1);
-            else if (state == WRITE) begin
+            if (state == WRITE) begin
                 bit_ctr <= (tick_ctr == 15 ? bit_ctr + 1 : bit_ctr);
                 tick_ctr <= tick_ctr + 1;
             end
@@ -39,8 +38,8 @@ module uart_tx_fsm(
     always_comb begin
         case (state)
             IDLE: next_state = (send ? START : IDLE);
-            START: next_state = (tick_ctr == 7 ? WRITE : START);
-            WRITE: next_state = ((bit_ctr == 7 && tick_ctr == 15) ? STOP : WRITE);
+            START: next_state = ((tick_ctr == 15) ? WRITE : START);
+            WRITE: next_state = ((tick_ctr == 15 && bit_ctr == 7) ? STOP : WRITE);
             STOP: next_state = ((tick_ctr == 15) ? IDLE : STOP);
         endcase
     end
